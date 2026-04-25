@@ -3,233 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Isika Pal</title>
-  <style>
-    :root {
-      --bg: #f7f3ee;
-      --bg-soft: #fcfaf7;
-      --panel: rgba(255, 255, 255, 0.72);
-      --panel-strong: #ffffff;
-      --text: #1f1c19;
-      --muted: #6f665e;
-      --line: rgba(70, 58, 49, 0.14);
-      --accent: #7d5a4f;
-      --accent-2: #9a7b62;
-      --shadow: 0 18px 60px rgba(67, 48, 36, 0.10);
-      --glow: rgba(125, 90, 79, 0.12);
+    body.mobile-device .topbar {
+      position: relative;
+      top: 0;
+      padding: 14px;
+      align-items: flex-start;
     }
 
-    [data-theme="dark"] {
-      --bg: #141210;
-      --bg-soft: #1a1715;
-      --panel: rgba(28, 24, 22, 0.82);
-      --panel-strong: #1f1b19;
-      --text: #f5eee8;
-      --muted: #b2a79d;
-      --line: rgba(255, 255, 255, 0.10);
-      --accent: #d0a48f;
-      --accent-2: #e6c8b4;
-      --shadow: 0 20px 70px rgba(0, 0, 0, 0.38);
-      --glow: rgba(208, 164, 143, 0.12);
+    body.mobile-device .brand {
+      width: 100%;
+      min-width: 0;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      background:
-        radial-gradient(circle at top left, var(--glow), transparent 30%),
-        radial-gradient(circle at bottom right, rgba(154,123,98,0.08), transparent 28%),
-        var(--bg);
-      color: var(--text);
-      transition: background 0.35s ease, color 0.35s ease;
-      animation: pageBreath 18s ease-in-out infinite alternate;
+    body.mobile-device .nav {
+      width: 100%;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(135deg, rgba(255,255,255,0.04), transparent 35%, rgba(255,255,255,0.02));
-      opacity: 0.55;
-      mix-blend-mode: soft-light;
-      animation: sheen 14s ease-in-out infinite alternate;
+    body.mobile-device .nav::-webkit-scrollbar {
+      display: none;
     }
 
-    body.mobile-device {
-      animation: none;
-      background-attachment: fixed;
+    body.mobile-device .nav a,
+    body.mobile-device .btn {
+      white-space: nowrap;
     }
 
-    body.mobile-device::before {
-      animation: none;
-      opacity: 0.22;
+    body.mobile-device .hero {
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
-    a { color: inherit; text-decoration: none; }
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 24px;
+    body.mobile-device .hero-main {
+      min-height: unset;
+      padding: 22px;
+      gap: 22px;
     }
 
-    .topbar {
-      position: sticky;
-      top: 16px;
-      z-index: 50;
-      margin-bottom: 28px;
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: linear-gradient(180deg, var(--panel), rgba(255,255,255,0.10));
-      backdrop-filter: blur(18px);
-      box-shadow: var(--shadow);
+    body.mobile-device .hero h2 {
+      font-size: clamp(2.15rem, 11vw, 3.2rem);
+      line-height: 1.02;
+    }
+
+    body.mobile-device .hero .subtitle {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      max-width: none;
+    }
+
+    body.mobile-device .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    body.mobile-device .hero-actions .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    body.mobile-device .stats,
+    body.mobile-device .grid-2,
+    body.mobile-device .grid-3,
+    body.mobile-device .samples {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    body.mobile-device section {
+      padding: 20px;
+    }
+
+    body.mobile-device .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    body.mobile-device .tile,
+    body.mobile-device .mini,
+    body.mobile-device .sample-box,
+    body.mobile-device .timeline-item {
+      padding: 18px;
+      border-radius: 20px;
+    }
+
+    body.mobile-device .sample-box .placeholder {
+      min-height: 0;
+      font-size: 0.94rem;
+    }
+
+    body.mobile-device .sample-box.mobile-collapsible {
+      overflow: clip;
+    }
+
+    body.mobile-device .sample-toggle {
       display: flex;
+      width: 100%;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 220px;
-    }
-
-    .sigil {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+    body.mobile-device .sample-toggle::after {
+      content: "+";
       display: grid;
       place-items: center;
-      font-weight: 700;
-      color: var(--accent);
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(255,255,255,0.15));
-    }
-
-    [data-theme="dark"] .sigil {
-      background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.05rem;
-      letter-spacing: 0.5px;
-    }
-
-    .brand p {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .nav a, .btn {
-      border: 1px solid var(--line);
-      background: var(--panel-strong);
-      color: var(--text);
-      padding: 10px 14px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
-      font: inherit;
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.04);
-    }
-
-    .nav a:focus-visible, .btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .nav a:hover, .btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(125, 90, 79, 0.35);
-      box-shadow: 0 12px 34px rgba(0,0,0,0.06);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 22px;
-      align-items: stretch;
-      margin-top: 10px;
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: linear-gradient(180deg, var(--panel), rgba(255,255,255,0.10));
-      backdrop-filter: blur(18px);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(125, 90, 79, 0.26);
-      box-shadow: 0 22px 68px rgba(67, 48, 36, 0.14);
-    }
-
-    .hero-main {
-      padding: 34px;
-      min-height: 420px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      animation: riseIn 0.9s ease both;
-    }
-
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 0.26em;
-      font-size: 0.72rem;
+      background: rgba(125, 90, 79, 0.10);
       color: var(--accent);
-      margin-bottom: 16px;
+      flex: 0 0 auto;
+      font-size: 1.1rem;
+      line-height: 1;
     }
 
-    .hero h2 {
-      margin: 0;
-      font-size: clamp(2.6rem, 6vw, 5rem);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
+    body.mobile-device .sample-box.is-expanded .sample-toggle::after {
+      content: "–";
     }
 
-    .hero .subtitle {
-      margin-top: 16px;
-      max-width: 62ch;
-      color: var(--muted);
-      font-size: 1.02rem;
-      line-height: 1.8;
+    body.mobile-device .sample-body {
+      display: none;
+      margin-top: 14px;
     }
 
-    .quote {
-      margin-top: 22px;
-      padding: 16px 18px;
-      border-left: 3px solid var(--accent);
-      background: rgba(125, 90, 79, 0.06);
-      border-radius: 0 18px 18px 0;
-      color: var(--text);
-      font-size: 1rem;
-      line-height: 1.7;
-      min-height: 84px;
-      position: relative;
-      opacity: 1;
-      transition: opacity 0.7s ease, transform 0.7s ease;
+    body.mobile-device .sample-box.is-expanded .sample-body {
+      display: block;
     }
 
+    body.mobile-device .sample-box.is-expanded .sample-body .placeholder {
+      margin-top: 14px;
+    }
+
+    body.mobile-device .quote {
+      min-height: 70px;
+      font-size: 0.95rem;
+    }
+
+    body.mobile-device .reveal {
+      transition-duration: 0.5s;
+      transform: translateY(12px);
+    }
+
+    body.mobile-device .card:hover,
+    body.mobile-device .tile:hover,
+    body.mobile-device .mini:hover,
+    body.mobile-device .sample-box:hover {
+      transform: none;
+      box-shadow: var(--shadow);
+    }
     .quote.typing {
       transform: translateY(0);
     }
@@ -528,9 +461,56 @@
 
     body.mobile-device .brand {
       width: 100%;
+    .sample-toggle {
+      display: none;
+    }
       min-width: 0;
     }
 
+    body.mobile-device .nav {
+    body.mobile-device .sample-box.mobile-collapsible {
+      overflow: clip;
+    }
+    body.mobile-device .sample-toggle {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+    }
+    body.mobile-device .sample-toggle::after {
+      content: "+";
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(125, 90, 79, 0.10);
+      color: var(--accent);
+      flex: 0 0 auto;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    body.mobile-device .sample-box.is-expanded .sample-toggle::after {
+      content: "–";
+    }
+    body.mobile-device .sample-body {
+      display: none;
+      margin-top: 14px;
+    }
+    body.mobile-device .sample-box.is-expanded .sample-body {
+      display: block;
+    }
+    body.mobile-device .sample-box.is-expanded .sample-body .placeholder {
+      margin-top: 14px;
+    }
     body.mobile-device .nav {
       width: 100%;
       justify-content: flex-start;
@@ -893,6 +873,7 @@ The heart finally rests
   window.addEventListener(
     'load',
     async () => {
+      await window.waitForSampleExpansion?.(host);
       const poem = getPoemText();
       host.innerHTML = '';
 
@@ -989,6 +970,7 @@ whistling throughout the sky.</i>
   window.addEventListener(
     'load',
     async () => {
+      await window.waitForSampleExpansion?.(host);
       const poem = getPoemText();
       host.innerHTML = '';
 
@@ -1043,7 +1025,64 @@ whistling throughout the sky.</i>
 
     function syncDeviceMode() {
       document.body.classList.toggle('mobile-device', isMobileDevice());
+      syncMobilePoemCards();
     }
+
+    function syncMobilePoemCards() {
+      const mobileMode = isMobileDevice();
+
+      document.querySelectorAll('.sample-box').forEach((box) => {
+        box.classList.add('mobile-collapsible');
+
+        const body = box.querySelector(':scope > div');
+        if (!body) return;
+
+        body.classList.add('sample-body');
+
+        let toggle = box.querySelector(':scope > .sample-toggle');
+        if (!toggle) {
+          toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'sample-toggle';
+          box.insertBefore(toggle, body);
+
+          toggle.addEventListener('click', () => {
+            const expanded = box.classList.toggle('is-expanded');
+            toggle.setAttribute('aria-expanded', String(expanded));
+            box.dispatchEvent(new CustomEvent(expanded ? 'samplebox:expanded' : 'samplebox:collapsed'));
+          });
+        }
+
+        const title = body.querySelector('h3')?.innerText?.trim() || 'Poem';
+        toggle.textContent = title;
+        toggle.setAttribute('aria-label', `${mobileMode ? 'Tap to expand' : 'View'} ${title}`);
+        toggle.setAttribute('aria-expanded', String(!mobileMode || box.classList.contains('is-expanded')));
+
+        if (mobileMode) {
+          box.classList.remove('is-expanded');
+        } else {
+          box.classList.add('is-expanded');
+        }
+      });
+    }
+
+    window.waitForSampleExpansion = function waitForSampleExpansion(host) {
+      const box = host?.closest('.sample-box');
+      if (!box || !isMobileDevice() || box.classList.contains('is-expanded')) {
+        return Promise.resolve();
+      }
+
+      return new Promise((resolve) => {
+        const onExpanded = () => {
+          if (box.classList.contains('is-expanded')) {
+            box.removeEventListener('samplebox:expanded', onExpanded);
+            resolve();
+          }
+        };
+
+        box.addEventListener('samplebox:expanded', onExpanded);
+      });
+    };
 
     const quotes = [
       '~"The world is full of poetry when a mind learns to listen."',
@@ -1069,22 +1108,17 @@ whistling throughout the sky.</i>
 
       for (let i = 0; i < text.length; i++) {
         textNode.textContent += text[i];
-        await wait(36);
+        await wait(isMobileDevice() ? 26 : 36);
       }
     }
 
     async function runQuoteCycle() {
-      if (isMobileDevice()) {
-        quoteBox.textContent = quotes[0];
-        return;
-      }
-
       let index = 0;
       while (true) {
         await typeQuote(quotes[index]);
-        await wait(2200);
+        await wait(isMobileDevice() ? 1600 : 2200);
         quoteBox.classList.add('fading');
-        await wait(700);
+        await wait(isMobileDevice() ? 500 : 700);
         index = (index + 1) % quotes.length;
       }
     }
